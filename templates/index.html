@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEAM OF WORK</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>TEAM OF WORK</h1>
+
+    <h2>نظام تسجيل البيانات</h2>
+
+    <form method="POST">
+
+        <label>الاسم الرباعي</label>
+        <input type="text" name="fullname">
+
+        <label>الرقم الوطني</label>
+        <input type="text" name="national_id">
+
+        <label>السكن</label>
+        <input type="text" name="address">
+
+        <label>الرتبة</label>
+        <input type="text" name="rank">
+
+        <label>القسم</label>
+        <input type="text" name="department">
+
+        <label>اللاعب المفضل</label>
+        <input type="text" name="favorite_player">
+
+        <label>الشخصية الملهمة</label>
+        <input type="text" name="inspiration">
+
+        <label>رقم الهاتف</label>
+        <input type="text" name="phone">
+
+
+        <button type="submit">
+            إرسال البيانات
+        </button>
+
+
+        <br><br>
+
+        <a href="/workers">
+            <button type="button">عرض البيانات المسجلة</button>
+        </a>
+
+
+    </form>
+
+</div>
+
+</body>
+</html>

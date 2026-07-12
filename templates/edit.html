@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>تعديل البيانات</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>تعديل البيانات</h1>
+
+
+    <form method="POST">
+
+        <label>الاسم الرباعي</label>
+        <input type="text" name="fullname" value="{{ worker[1] }}">
+
+
+        <label>الرقم الوطني</label>
+        <input type="text" name="national_id" value="{{ worker[2] }}">
+
+
+        <label>السكن</label>
+        <input type="text" name="address" value="{{ worker[3] }}">
+
+
+        <label>الرتبة</label>
+        <input type="text" name="rank" value="{{ worker[4] }}">
+
+
+        <label>القسم</label>
+        <input type="text" name="department" value="{{ worker[5] }}">
+
+
+        <label>اللاعب المفضل</label>
+        <input type="text" name="favorite_player" value="{{ worker[6] }}">
+
+
+        <label>الشخصية الملهمة</label>
+        <input type="text" name="inspiration" value="{{ worker[7] }}">
+
+
+        <label>رقم الهاتف</label>
+        <input type="text" name="phone" value="{{ worker[8] }}">
+
+
+
+        <button type="submit">
+            حفظ التعديلات
+        </button>
+
+
+    </form>
+
+
+    <br>
+
+
+    <a href="/workers">
+        <button type="button">
+            العودة للبيانات
+        </button>
+    </a>
+
+
+</div>
+
+</body>
+</html>
