@@ -93,7 +93,7 @@ def login():
 
 
         if username == "admin" and password == "12345":
-
+            print(username, password)
             session["admin"] = True
 
             return redirect("/workers")
