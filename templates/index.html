@@ -19,19 +19,19 @@
     <form method="POST">
 
         <label>الاسم الرباعي</label>
-        <input type="text" name="fullname">
+        <input type="text" name="fullname" required>
 
         <label>الرقم الوطني</label>
-        <input type="text" name="national_id">
+        <input type="text" name="national_id" required>
 
         <label>السكن</label>
-        <input type="text" name="address">
+        <input type="text" name="address" required>
 
         <label>الرتبة</label>
-        <input type="text" name="rank">
+        <input type="text" name="rank" required>
 
         <label>القسم</label>
-        <input type="text" name="department">
+        <input type="text" name="department" required>
 
         <label>اللاعب المفضل</label>
         <input type="text" name="favorite_player">
@@ -40,20 +40,11 @@
         <input type="text" name="inspiration">
 
         <label>رقم الهاتف</label>
-        <input type="text" name="phone">
-
+        <input type="text" name="phone" required>
 
         <button type="submit">
             إرسال البيانات
         </button>
-
-
-        <br><br>
-
-        <a href="/workers">
-            <button type="button">عرض البيانات المسجلة</button>
-        </a>
-
 
     </form>
 
