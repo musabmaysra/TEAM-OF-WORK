@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request, redirect, session
-import sqlite3
+import os
+import psycopg2
 
 
 app = Flask(__name__)
@@ -7,13 +8,19 @@ app = Flask(__name__)
 app.secret_key = "TEAM_OF_WORK_SECRET_KEY"
 
 
-# إنشاء قاعدة البيانات والجدول
-conn = sqlite3.connect("TEAM_OF_WORK.db")
+def get_db_connection():
+    conn = psycopg2.connect(os.environ.get("DATABASE_URL"))
+    return conn
+
+
+
+# إنشاء جدول workers إذا لم يكن موجوداً
+conn = get_db_connection()
 cursor = conn.cursor()
 
 cursor.execute("""
 CREATE TABLE IF NOT EXISTS workers (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id SERIAL PRIMARY KEY,
     fullname TEXT,
     national_id TEXT,
     address TEXT,
@@ -26,10 +33,8 @@ CREATE TABLE IF NOT EXISTS workers (
 """)
 
 conn.commit()
+cursor.close()
 conn.close()
-
-
-
 # الصفحة الرئيسية وتسجيل البيانات
 @app.route("/", methods=["GET", "POST"])
 def home():
@@ -46,13 +51,13 @@ def home():
         phone = request.form["phone"]
 
 
-        conn = sqlite3.connect("TEAM_OF_WORK.db")
+        conn = get_db_connection()
         cursor = conn.cursor()
 
         cursor.execute("""
         INSERT INTO workers
         (fullname, national_id, address, rank, department, favorite_player, inspiration, phone)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        VALUES (%s,%s,%s,%s,%s,%s,%s,%s)
         """,
         (
             fullname,
@@ -66,6 +71,7 @@ def home():
         ))
 
         conn.commit()
+        cursor.close()
         conn.close()
 
         print("تم حفظ البيانات بنجاح")
@@ -110,21 +116,17 @@ def workers():
         return redirect("/login")
 
 
-    conn = sqlite3.connect("TEAM_OF_WORK.db")
+    conn = get_db_connection()
     cursor = conn.cursor()
 
-    cursor.execute("SELECT * FROM workers")
+    cursor.execute("SELECT * FROM workers ORDER BY id DESC")
     data = cursor.fetchall()
 
+    cursor.close()
     conn.close()
 
 
     return render_template("workers.html", workers=data)
-
-
-
-
-
 # حذف البيانات
 @app.route("/delete/<int:id>")
 def delete(id):
@@ -133,14 +135,17 @@ def delete(id):
         return redirect("/login")
 
 
-    conn = sqlite3.connect("TEAM_OF_WORK.db")
+    conn = get_db_connection()
     cursor = conn.cursor()
 
-
-    cursor.execute("DELETE FROM workers WHERE id=?", (id,))
-
+    cursor.execute(
+        "DELETE FROM workers WHERE id=%s",
+        (id,)
+    )
 
     conn.commit()
+
+    cursor.close()
     conn.close()
 
 
@@ -159,7 +164,7 @@ def edit(id):
         return redirect("/login")
 
 
-    conn = sqlite3.connect("TEAM_OF_WORK.db")
+    conn = get_db_connection()
     cursor = conn.cursor()
 
 
@@ -177,15 +182,15 @@ def edit(id):
 
         cursor.execute("""
         UPDATE workers SET
-        fullname=?,
-        national_id=?,
-        address=?,
-        rank=?,
-        department=?,
-        favorite_player=?,
-        inspiration=?,
-        phone=?
-        WHERE id=?
+        fullname=%s,
+        national_id=%s,
+        address=%s,
+        rank=%s,
+        department=%s,
+        favorite_player=%s,
+        inspiration=%s,
+        phone=%s
+        WHERE id=%s
         """,
         (
             fullname,
@@ -201,6 +206,8 @@ def edit(id):
 
 
         conn.commit()
+
+        cursor.close()
         conn.close()
 
 
@@ -208,13 +215,19 @@ def edit(id):
 
 
 
-    cursor.execute("SELECT * FROM workers WHERE id=?", (id,))
+    cursor.execute(
+        "SELECT * FROM workers WHERE id=%s",
+        (id,)
+    )
+
     worker = cursor.fetchone()
 
+    cursor.close()
     conn.close()
 
 
     return render_template("edit.html", worker=worker)
+
 
 
 
@@ -232,6 +245,12 @@ def logout():
 
 
 
-# تشغيل البرنامج على الشبكة
+
+# تشغيل التطبيق
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+
+    app.run(
+        host="0.0.0.0",
+        port=5000,
+        debug=True
+    )
